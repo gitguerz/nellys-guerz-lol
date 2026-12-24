@@ -121,6 +121,9 @@ section[id] { scroll-margin-top: 84px; }      /* sections stop below the sticky 
 .review blockquote { margin: 0; font-size: 1.1rem; line-height: 1.5; } /* quote text */
 .review figcaption { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); } /* source label */
 .text-link { display: inline-block; margin-top: 28px; padding: 12px 0; font-weight: 700; } /* bold link with tap room */
+.link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side, wrapping on phones */
+.link-row .text-link { margin-top: 0; } /* the row holds the space above, so the links don't double it */
+.price-note a { color: inherit; } /* the DoorDash link keeps the note's color, with its underline */
 
 /* ===== Visit band ===== */
 .visit { background: var(--night); color: var(--white); padding: 96px 0; } /* dark band */

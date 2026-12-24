@@ -24,6 +24,30 @@
   <!-- Loads two fonts: Bricolage Grotesque for headings, Inter for body text -->
   <link rel="stylesheet" href="styles.css">
   <!-- Loads all the site's styles from one shared file -->
+  <!-- The block below is business info written for Google, not for people: it helps the restaurant show up in Maps and search once this is her real site. Every value comes from her Google listing. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Nelly's Mofongo Restaurant and Bar",
+    "servesCuisine": "Dominican",
+    "telephone": "+1-845-420-6004",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "287 Windsor Hwy #100",
+      "addressLocality": "New Windsor",
+      "addressRegion": "NY",
+      "postalCode": "12553",
+      "addressCountry": "US"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 41.4666419, "longitude": -74.0486035 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "21:00" }
+    ],
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": 4.4, "reviewCount": 400 }
+  }
+  </script>
+  <!-- End of the business info for Google -->
 </head>
 <body>
   <!-- Body holds everything people see -->
@@ -67,7 +91,7 @@
       <!-- Dark gradient over the photo so the white text stays readable -->
       <div class="hero-text wrap">
         <!-- The words that sit on top of the photo -->
-        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 4.4 from 399 Google reviews</p>
+        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 4.4 from 400 Google reviews</p>
         <!-- Star rating badge -->
         <h1>Mofongo that tastes like home.</h1>
         <!-- The one main headline of the page -->
@@ -77,6 +101,8 @@
           <!-- Row of two buttons -->
           <a class="btn btn-primary btn-lg" href="tel:+18454206004">Call to order</a>
           <!-- Main action: start a phone call -->
+          <a class="btn btn-ghost btn-lg" href="https://www.doordash.com/store/nellys-mofongo-restaurant-new-windsor-27584072/">Order delivery</a>
+          <!-- Opens Nelly's DoorDash page, where she already takes orders -->
           <a class="btn btn-ghost btn-lg" href="https://www.google.com/maps/dir/?api=1&amp;destination=287+Windsor+Hwy+New+Windsor+NY+12553">Get directions</a>
           <!-- Second option: open directions -->
         </div>
@@ -155,11 +181,11 @@
             <li><span class="name">Rice and beans</span><span class="svc-desc">The side that hits every time.</span></li>
             <!-- Sides -->
           </ul>
-          <p class="price-note">Call ahead for takeout, or order delivery on DoorDash.</p>
+          <p class="price-note">Call ahead for takeout, or <a href="https://www.doordash.com/store/nellys-mofongo-restaurant-new-windsor-27584072/">order delivery on DoorDash</a>.</p>
           <!-- Note about prices -->
         </div>
         <img class="cut-img" src="images/plate.jpg" alt="A wooden bowl of mofongo topped with crispy chicharrón and a lime wedge" width="1200" height="1500" loading="lazy">
-        <!-- Tire work photo -->
+        <!-- Mofongo photo -->
       </div>
     </section>
 
@@ -193,7 +219,7 @@
         <!-- Centered column -->
         <p class="eyebrow">Reviews</p>
         <!-- Small label -->
-        <h2 id="reviews-title">4.4 stars from 399 reviews.</h2>
+        <h2 id="reviews-title">4.4 stars from 400 reviews.</h2>
         <!-- Section heading -->
         <div class="card-grid">
           <!-- Grid of review cards -->
@@ -219,8 +245,13 @@
             <!-- Where the quote came from -->
           </figure>
         </div>
-        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Nelly%27s+Mofongo+Restaurant+287+Windsor+Hwy+New+Windsor+NY">Read all reviews on Google</a>
-        <!-- Link to the full list of reviews -->
+        <div class="link-row">
+          <!-- Two review links side by side -->
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Nelly%27s+Mofongo+Restaurant+287+Windsor+Hwy+New+Windsor+NY">Read all reviews on Google</a>
+          <!-- Link to the full list of reviews -->
+          <a class="text-link" href="https://search.google.com/local/writereview?placeid=ChIJDVDMB3Qt3YkRx6VJCB-PJLk">Leave a review</a>
+          <!-- Opens Google's write-a-review box for the restaurant -->
+        </div>
       </div>
     </section>
 
@@ -236,6 +267,8 @@
           <!-- Section heading -->
           <address>287 Windsor Hwy<br>New Windsor, NY 12553</address>
           <!-- Street address -->
+          <p>Easy to reach from Newburgh, Cornwall and Vails Gate.</p>
+          <!-- Nearby towns, so people searching from them find the restaurant -->
           <p><a class="phone" href="tel:+18454206004">845-420-6004</a></p>
           <!-- Phone number that starts a call -->
           <div class="btn-row">
