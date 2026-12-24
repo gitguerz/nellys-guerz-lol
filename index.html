@@ -22,7 +22,7 @@
   <!-- Same, for the server that sends the font files -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;600;700&display=swap">
   <!-- Loads two fonts: Bricolage Grotesque for headings, Inter for body text -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <!-- Loads all the site's styles from one shared file -->
   <!-- The block below is business info written for Google, not for people: it helps the restaurant show up in Maps and search once this is her real site. Every value comes from her Google listing. -->
   <script type="application/ld+json">
@@ -49,7 +49,7 @@
   </script>
   <!-- End of the business info for Google -->
 </head>
-<body>
+<body class="nellys">
   <!-- Body holds everything people see -->
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -89,11 +89,13 @@
       <!-- Hero photo; width and height stop the page jumping while it loads -->
       <div class="hero-shade"></div>
       <!-- Dark gradient over the photo so the white text stays readable -->
+      <p class="sticker" aria-hidden="true"><span>4.4★</span>400 reviews</p>
+      <!-- Round, tilted badge in the corner, like a sticker on a takeout bag; hidden from screen readers since the rating is already in the text -->
       <div class="hero-text wrap">
         <!-- The words that sit on top of the photo -->
         <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 4.4 from 400 Google reviews</p>
         <!-- Star rating badge -->
-        <h1>Mofongo that tastes like home.</h1>
+        <h1>Mofongo that tastes like <em>home.</em></h1>
         <!-- The one main headline of the page -->
         <p class="lead">Authentic Dominican cooking on Windsor Highway. Pollo guisado, tender pernil, rice and beans and mofongo full of sazón, served with a smile seven days a week.</p>
         <!-- Intro paragraph -->
@@ -108,6 +110,12 @@
         </div>
       </div>
     </section>
+
+    <div class="ticker" aria-hidden="true">
+      <!-- Scrolling strip of dish names, decoration only, so screen readers skip it -->
+      <p class="ticker-track">Mofongo · Pernil · Pollo guisado · Tostones · Rice and beans · Mofongo · Pernil · Pollo guisado · Tostones · Rice and beans ·&nbsp;</p>
+      <!-- The list is written twice so the loop looks seamless -->
+    </div>
 
     <ul class="facts wrap" aria-label="Quick facts">
       <!-- Four quick-fact cards, pulled up over the hero's bottom edge -->
@@ -299,6 +307,16 @@
       </div>
     </section>
   </main>
+
+  <nav class="action-bar" aria-label="Quick actions">
+    <!-- Bar pinned to the bottom of phone screens, like a food app -->
+    <a href="tel:+18454206004">Call</a>
+    <!-- Starts a phone call -->
+    <a class="action-main" href="https://www.doordash.com/store/nellys-mofongo-restaurant-new-windsor-27584072/">Order</a>
+    <!-- Opens her DoorDash page -->
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=287+Windsor+Hwy+New+Windsor+NY+12553">Directions</a>
+    <!-- Opens directions in Maps -->
+  </nav>
 
   <footer class="site-footer wrap">
     <!-- Small print at the bottom -->

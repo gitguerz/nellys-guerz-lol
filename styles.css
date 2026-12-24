@@ -153,7 +153,7 @@ section[id] { scroll-margin-top: 84px; }      /* sections stop below the sticky 
   .hero-img { object-position: 70% 50%; } /* keep the car's front in view */
 }
 
-/* ===== Andre's tweaks ===== */
+/* ===== Font and stripe tweaks ===== */
 h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; } /* card headings in Inter, since Anton is too tight at small sizes */
 .flag-stripe { background: linear-gradient(90deg, #0F766E 0 33%, #FBBF24 33% 67%, #E2583E 67% 100%); } /* teal, mango and coral bands, like a Caribbean awning */
 
@@ -161,7 +161,51 @@ h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; } /* card he
 .svc-desc { display: block; flex-basis: 100%; color: var(--soft); font-size: 0.95rem; margin-top: 4px; } /* one-line description under each service */
 .price-list li { flex-wrap: wrap; } /* lets the description drop to its own line */
 
-/* ===== Garage tweaks ===== */
+/* ===== Heading weight tweaks ===== */
 h1, h2 { font-weight: 800; letter-spacing: -0.02em; } /* chunky, warm headings with a home-cooking feel */
 .hero h1 { font-weight: 700; } /* same for the main headline */
 @media (max-width: 420px) { .logo { font-size: 1.2rem; white-space: nowrap; } .rating { font-size: 0.85rem; padding: 7px 14px; } } /* keep the shop name and rating pill on one line on small phones */
+
+/* ===== Nelly's own look: loud, warm, Caribbean ===== */
+.nellys { --coral: #E2583E; --mango: #FBBF24; } /* two extra colors only this site uses */
+.nellys .hero h1 { text-transform: uppercase; font-size: clamp(3.2rem, 9vw, 7rem); line-height: 0.92; letter-spacing: -0.03em; max-width: 11ch; } /* huge, stacked headline like a hand-painted sign */
+.nellys .hero h1 em { font-style: normal; color: var(--mango); } /* "home." pops in mango instead of italics */
+.sticker { position: absolute; top: 28px; right: 28px; z-index: 2; margin: 0; width: 132px; height: 132px; border-radius: 50%; background: var(--coral); color: var(--white); display: grid; place-content: center; text-align: center; font-weight: 700; font-size: 0.85rem; transform: rotate(-12deg); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); } /* tilted round badge */
+.sticker span { display: block; font-family: var(--head); font-size: 2rem; line-height: 1; } /* big rating number inside it */
+
+/* ===== Ticker strip ===== */
+.ticker { background: var(--mango); color: var(--night); overflow: hidden; border-block: 3px solid var(--night); } /* mango band with dark edges */
+.ticker-track { margin: 0; padding: 14px 0; white-space: nowrap; width: max-content; font-family: var(--head); font-weight: 800; font-size: 1.3rem; text-transform: uppercase; animation: ticker 28s linear infinite; } /* one long line that slides left */
+@keyframes ticker { to { transform: translateX(-50%); } } /* moves exactly one copy's width, so it loops with no jump */
+.nellys .facts { margin-top: 32px; } /* cards sit below the ticker instead of overlapping the photo */
+
+/* ===== Color-blocked cards ===== */
+.nellys .service-card { border: 0; border-top: 8px solid var(--accent); border-radius: 6px 6px var(--radius) var(--radius); } /* each card gets a thick colored lid */
+.nellys .service-card:nth-child(4n+2) { border-top-color: var(--mango); } /* second card mango */
+.nellys .service-card:nth-child(4n+3) { border-top-color: var(--coral); } /* third card coral */
+.nellys .service-card:nth-child(4n) { border-top-color: var(--night); } /* fourth card charcoal */
+
+/* ===== Menu board ===== */
+.nellys .price-list .name { font-family: var(--head); font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; } /* dish names read like a menu board */
+.nellys .price-list li { border-bottom: 2px solid rgba(251, 191, 36, 0.35); } /* mango rule between dishes */
+.nellys .cut-img { transform: rotate(2deg); border: 10px solid var(--white); border-radius: 8px; } /* plate photo looks like a pinned snapshot */
+
+/* ===== Reviews in color ===== */
+.nellys .review { border: 0; background: var(--accent); color: var(--white); } /* teal review cards */
+.nellys .review:nth-child(2) { background: var(--coral); } /* middle card coral */
+.nellys .review:nth-child(3) { background: var(--night); } /* last card charcoal */
+.nellys .review::before { content: "\201C"; font-family: var(--head); font-size: 4rem; line-height: 0.6; color: var(--mango); letter-spacing: 0; } /* big quote mark instead of stars */
+.nellys .review figcaption { color: rgba(255, 253, 248, 0.75); } /* softer source label on color */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens, where the header button is enough */
+@media (max-width: 640px) {
+  .action-bar { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 15; padding: 8px; border-radius: 999px; background: rgba(18, 32, 31, 0.92); backdrop-filter: blur(10px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); } /* floating pill with three buttons */
+  .action-bar a { padding: 12px 6px; border-radius: 999px; text-align: center; font-weight: 700; color: var(--white); text-decoration: none; } /* each button, big enough to tap */
+  .action-bar .action-main { background: var(--coral); } /* Order stands out */
+  .nellys { padding-bottom: 88px; } /* room so the bar never covers the footer */
+  .nellys .hero .btn-row { display: none; } /* the bottom bar already has these three buttons on phones */
+  .sticker { width: 96px; height: 96px; top: 16px; right: 16px; font-size: 0.7rem; } /* smaller badge on phones */
+  .sticker span { font-size: 1.5rem; } /* smaller number to match */
+}
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } } /* the strip holds still for people who ask for less motion */
