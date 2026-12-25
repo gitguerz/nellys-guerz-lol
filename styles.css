@@ -89,33 +89,50 @@ h2 { font-size: clamp(40px, 5.6vw, 72px); }                /* section headings *
 .reveal-price { margin: 0 0 12px; color: var(--soft); }    /* its price */
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } } /* gentle entrance */
 
-/* ---------- strip ---------- */
-.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--plantain); color: var(--ink); } /* gold band of facts */
-.strip p { margin: 0; padding: 22px clamp(16px, 3vw, 32px); border-right: 2px solid var(--plantain-deep); font-weight: 600; } /* one fact */
-.strip p:last-child { border-right: 0; }                   /* no divider after the last */
-.strip strong { display: block; font: 400 32px var(--slab); line-height: 1.1; } /* the big part */
-
 /* ---------- shared spacing ---------- */
-.menu, .first, .catering, .reviews, .visit { padding: clamp(56px, 8vw, 110px) clamp(16px, 4vw, 48px); } /* one rhythm */
-.section-lede { font-size: 20px; color: var(--soft); margin: 12px 0 36px; } /* line under a heading */
+.catering, .comandas { padding: clamp(56px, 8vw, 110px) clamp(16px, 4vw, 48px); } /* one rhythm for the banded sections */
 
-/* ---------- menu ---------- */
-.menu-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 40px; } /* heading and note */
-.menu-head p { margin: 0; max-width: 42ch; color: var(--soft); } /* the price note */
-.menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); } /* four columns */
+/* ---------- la mesa: the table photo with pins ---------- */
+.mesa { position: relative; background: var(--caoba); color: var(--plate); padding-top: clamp(48px, 7vw, 96px); } /* the table sits on the hero's wood; the card is placed against it */
+.mesa-photo { position: relative; }                        /* pins are placed against the photo only */
+.mesa-photo img { width: 100%; height: auto; }             /* full bleed, edge to edge */
+.mesa-head { display: flex; padding: 0 clamp(16px, 4vw, 48px) 28px; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; } /* heading above the photo */
+.mesa-head h2 { color: var(--plantain); }                  /* "La mesa." in gold */
+.mesa-head p { margin: 0; font-weight: 600; color: #e6d4c4; } /* what to do */
+
+.pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border: 0; border-radius: 999px; background: rgba(35,21,14,.82); color: var(--plate); font: 700 15px var(--body); cursor: pointer; backdrop-filter: blur(4px); } /* a dark tag on the dish */
+.pin::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--plantain); box-shadow: 0 0 0 4px rgba(232,181,74,.35); } /* the gold dot */
+.pin[aria-pressed="true"] { background: var(--plantain); color: var(--ink); } /* the dish on the card */
+.pin[aria-pressed="true"]::before { background: var(--sofrito); box-shadow: 0 0 0 4px rgba(194,50,31,.35); } /* red dot when picked */
+.pin-1 { left: 29%; top: 31%; }                            /* mofongo de pernil */
+.pin-2 { left: 55%; top: 33%; }                            /* pollo guisado */
+.pin-3 { left: 78%; top: 21%; }                            /* habichuelas */
+.pin-4 { left: 70%; top: 63%; }                            /* tostones */
+.pin-5 { left: 40%; top: 71%; }                            /* arroz */
+.pin-6 { left: 54%; top: 89%; }                            /* caldo */
+
+.mesa-card { position: absolute; left: clamp(16px, 4vw, 48px); bottom: clamp(16px, 3vw, 40px); width: min(340px, 30%); padding: 18px 20px 20px; background: var(--plate); color: var(--ink); border-left: 8px solid var(--sofrito); box-shadow: 0 18px 40px rgba(0,0,0,.35); } /* the dish, on a paper tag */
+.mesa-card p { margin: 0; }                                /* tight lines */
+.mesa-es { font: 400 26px/1.05 var(--slab); }              /* Spanish name */
+.mesa-en { font-style: italic; color: var(--soft); }       /* English */
+.mesa-price { font-weight: 700; color: var(--sofrito); margin: 6px 0 8px !important; } /* price */
+.mesa-tip { font-size: 16px; }                             /* first-timer tip */
+
+/* ---------- menu: plate photo beside the board ---------- */
+.menu { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start; padding: clamp(56px, 8vw, 110px) clamp(16px, 4vw, 48px); } /* photo left, board right */
+.menu-plate { position: sticky; top: 96px; margin: 0; }    /* the plate stays while the board scrolls */
+.menu-plate img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 16px 16px 0 var(--plantain); } /* square photo with a gold block behind */
+.menu-plate figcaption { margin-top: 26px; font-weight: 700; } /* what it is */
+.menu-note { color: var(--soft); max-width: 46ch; margin: 14px 0 36px; } /* the price note */
+.menu-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); } /* two columns of the board */
 .menu-col h3 { font-size: 28px; color: var(--sofrito); padding-bottom: 10px; border-bottom: 3px solid var(--ink); } /* section of the menu */
+.menu-col h3 + ul + h3 { margin-top: 36px; }               /* space before the second section in a column */
 .menu-col h3 small { font: italic 400 16px var(--body); color: var(--soft); margin-left: 6px; } /* English name */
-.menu-col ul { list-style: none; margin: 0; padding: 0; } /* items */
+.menu-col ul { list-style: none; margin: 0; padding: 0; }  /* items */
 .menu-col li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 12px 0; border-bottom: 1px dashed #d7cbbd; } /* one item */
 .menu-col .es { font-weight: 700; }                        /* Spanish name, first */
 .menu-col .en { grid-column: 1; font-style: italic; color: var(--soft); font-size: 16px; } /* English under it */
 .menu-col b { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 400 20px var(--slab); } /* the price */
-
-/* ---------- first timer ---------- */
-.first { background: var(--plantain); }                    /* gold band */
-.first-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 36px; } /* three tips */
-.first-grid h3 { font-size: 26px; margin-bottom: 8px; }    /* tip title */
-.first-grid p { margin: 0; }                               /* tip text */
 
 /* ---------- catering ---------- */
 .catering { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; background: var(--cilantro); color: var(--plate); } /* green band */
@@ -123,20 +140,36 @@ h2 { font-size: clamp(40px, 5.6vw, 72px); }                /* section headings *
 .catering blockquote { margin: 0; font: 400 clamp(26px, 3vw, 38px)/1.2 var(--slab); } /* big pull quote */
 .catering cite { display: block; margin-top: 14px; font: 600 16px var(--body); font-style: normal; color: var(--plantain); } /* where it came from */
 
-/* ---------- reviews ---------- */
-.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } /* three quotes */
-.quotes blockquote { margin: 0; padding: 26px; background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(60,30,10,.08); border-top: 5px solid var(--plantain); } /* one quote on a white plate */
-.quotes p { margin: 0 0 14px; font-size: 19px; }           /* the words */
-.quotes cite { font-style: normal; font-weight: 700; color: var(--soft); } /* where it came from */
+/* ---------- comandas: reviews as order tickets ---------- */
+.comandas { background: repeating-linear-gradient(92deg, rgba(0,0,0,.06) 0 2px, transparent 2px 23px), var(--caoba-2); color: var(--plate); } /* the wooden counter */
+.comandas-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-bottom: 44px; } /* heading and its line */
+.comandas-head p { margin: 0; font-size: 20px; color: #e6d4c4; } /* what it means */
+.tickets { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; } /* tickets laid on the counter */
+.ticket { flex: 1 1 230px; max-width: 290px; margin: 0; padding: 30px 22px 24px; background: #fffdf6; color: var(--ink); box-shadow: 0 12px 26px rgba(0,0,0,.3); -webkit-mask: radial-gradient(circle 6px at 8px 0, transparent 98%, #000) 0 0 / 16px 100% repeat-x; mask: radial-gradient(circle 6px at 8px 0, transparent 98%, #000) 0 0 / 16px 100% repeat-x; } /* paper slip, torn off the pad along the top */
+.ticket:nth-child(odd) { transform: rotate(-1.6deg); }     /* dropped on the counter, not lined up */
+.ticket:nth-child(even) { transform: rotate(1.2deg) translateY(14px); } /* the other way */
+.ticket p { margin: 0 0 14px; font-size: 18px; }           /* the words */
+.ticket cite { display: block; padding-top: 12px; border-top: 2px dashed #cfc3b4; font-style: normal; font-weight: 700; color: var(--soft); } /* where it came from, under a tear line */
+.ticket-bill h3 { font-size: 30px; color: var(--sofrito); margin-bottom: 14px; } /* "La cuenta" */
+.ticket-bill dl { margin: 0; }                             /* the lines of the bill */
+.ticket-bill dt { font-weight: 600; }                      /* what's counted */
+.ticket-bill dd { margin: 0 0 0 auto; font: 400 26px var(--slab); padding-left: 10px; background: #fffdf6; } /* the number */
+.ticket-bill dl div { display: flex; align-items: baseline; padding: 6px 0; background: linear-gradient(transparent 68%, #cfc3b4 68% 72%, transparent 72%); } /* one line of the bill, with a leader line behind it */
+.ticket-bill dt { background: #fffdf6; padding-right: 10px; } /* label sits on the paper, over the line */
+.ticket-foot { margin: 16px 0 0 !important; padding-top: 12px; border-top: 2px dashed #cfc3b4; font-weight: 700; color: var(--soft); font-size: 16px !important; } /* hours, under a tear line */
 
-/* ---------- visit ---------- */
-.visit { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: center; background: var(--caoba); color: var(--plate); } /* dark wood close */
-.visit .section-lede { color: #c9a98f; }                   /* "Come hungry" */
+/* ---------- visit: room photo beside the info ---------- */
+.visit { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); background: var(--caoba); color: var(--plate); } /* dark wood close */
+.visit-room { position: relative; margin: 0; }             /* caption sits on the photo */
+.visit-room img { width: 100%; height: 100%; object-fit: cover; } /* fills its half, edge to edge */
+.visit-room figcaption { position: absolute; left: 16px; bottom: 16px; padding: 6px 10px; background: rgba(18,8,4,.75); color: #c9a98f; font-size: 13px; } /* honest label */
+.visit-info { padding: clamp(48px, 7vw, 96px) clamp(16px, 4vw, 48px); } /* breathing room */
+.visit-lede { font-size: 20px; color: #c9a98f; margin: 12px 0 28px; } /* "Come hungry" */
 address { font-style: normal; display: grid; font-size: 24px; font-weight: 700; margin-bottom: 14px; } /* stacked address */
 address a { color: var(--plantain); text-decoration: none; } /* phone link */
 .hours { color: #e6d4c4; margin: 0 0 24px; }               /* hours */
-.visit-actions { display: flex; flex-wrap: wrap; gap: 10px; } /* buttons */
-.map { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 20px; } /* the map */
+.visit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; } /* buttons */
+.map { width: 100%; aspect-ratio: 16 / 9; border: 0; }     /* the map, square corners like the photos */
 
 /* ---------- footer ---------- */
 .foot { background: #120804; color: #c9a98f; padding: 28px clamp(16px, 4vw, 48px); font-size: 15px; } /* small print */
@@ -147,13 +180,18 @@ address a { color: var(--plantain); text-decoration: none; } /* phone link */
   .nav { display: none; }                                  /* badge and order button matter more */
   .top { justify-content: space-between; }                 /* spread out */
   .hero, .visit, .catering { grid-template-columns: 1fr; } /* stack */
-  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* two by two */
-  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* two by two */
-  .strip p:nth-child(2) { border-right: 0; }               /* row end */
+  .visit-room img { aspect-ratio: 4 / 3; height: auto; }   /* the room becomes a wide strip */
+  .menu { grid-template-columns: 1fr; }                    /* plate over the board */
+  .menu-plate { position: static; max-width: 520px; }      /* no sticking once stacked */
+  .mesa-card { width: min(340px, 44%); }                   /* card can take more room */
 }
 @media (max-width: 640px) {
   .open-badge { display: none; }                           /* logo and order button only */
-  .menu-grid, .first-grid, .quotes { grid-template-columns: 1fr; } /* one column */
+  .menu-cols { grid-template-columns: 1fr; }              /* one column */
+  .pin { font-size: 0; gap: 0; padding: 7px; }             /* just the dot; the name stays for screen readers */
+  .mesa-card { position: static; width: auto; margin: 0 16px; transform: translateY(-24px); } /* card goes under the photo */
+  .ticket { max-width: none; }                             /* tickets go full width */
+  .menu-plate img { box-shadow: 10px 10px 0 var(--plantain); } /* smaller gold block */
   .reveal { grid-template-columns: 1fr; }                   /* photo over text */
 }
 
@@ -163,4 +201,5 @@ address a { color: var(--plantain); text-decoration: none; } /* phone link */
   .btn, .meter i { transition: none; }                     /* no animation */
   .btn:hover { transform: none; }                          /* no lifts */
   .reveal { animation: none; }                             /* no entrance */
+  .ticket { transform: none !important; }                  /* tickets lie straight */
 }

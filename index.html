@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">                          <!-- warm up the font host -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>                 <!-- and the font files -->
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Yellowtail&display=swap" rel="stylesheet"> <!-- chunky slab, sturdy body, one script for the name -->
-  <link rel="stylesheet" href="styles.css?v=1">                                        <!-- all styles live here -->
+  <link rel="stylesheet" href="styles.css?v=2">                                        <!-- all styles live here -->
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Restaurant","name":"Nelly's Mofongo Restaurant and Bar","servesCuisine":"Dominican","telephone":"+1-845-420-6004","address":{"@type":"PostalAddress","streetAddress":"287 Windsor Hwy #100","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"openingHours":"Mo-Su 10:00-21:00","acceptsReservations":false,"sameAs":["https://www.instagram.com/nellysmofongorestaurant/"]}
   </script>                                                                            <!-- business details for search engines -->
@@ -20,7 +20,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>                                     <!-- keyboard users jump past the header -->
 
-  <p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Nelly's official site. The pilón is drawn in code; the plate photo is Nelly's own.</p> <!-- honest banner -->
+  <p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Nelly's official site. The pilón is drawn in code. The pernil plate is Nelly's own photo; the others are stand-ins.</p> <!-- honest banner -->
 
   <header class="top">
     <a class="brand" href="#main" aria-label="Nelly's Mofongo, home">
@@ -28,6 +28,7 @@
       <span class="brand-words"><span class="brand-script">Nelly's</span><span class="brand-slab">Mofongo</span></span> <!-- wordmark, after their sign -->
     </a>
     <nav class="nav" aria-label="Main">
+      <a href="#mesa">La mesa</a>
       <a href="#menu">Menú</a>
       <a href="#catering">Catering</a>
       <a href="#visit">Visit</a>
@@ -78,72 +79,78 @@
       </div>
     </section>
 
-    <!-- PROOF STRIP -->
-    <section class="strip" aria-label="At a glance">
-      <p><strong>4.4</strong> on Google from 401 reviews</p>
-      <p><strong>288</strong> of them five stars</p>
-      <p><strong>7 days</strong> 10 AM to 9 PM</p>
-      <p><strong>Lots</strong> of parking</p>
+    <!-- LA MESA: the table, tap a dish -->
+    <section class="mesa" id="mesa" aria-labelledby="mesa-title">
+      <div class="mesa-head">
+        <h2 id="mesa-title">La mesa.</h2>                                              <!-- the table -->
+        <p>First time eating Dominican? Tap a dish.</p>                              <!-- what to do -->
+      </div>
+      <div class="mesa-photo">
+        <img src="images/mesa.webp" alt="A Dominican table: mofongo with pernil, pollo guisado, habichuelas, white rice, tostones, avocado and a cup of caldo" width="1600" height="900" loading="lazy"> <!-- the whole table -->
+        <!-- one pin per dish; left/top place it on the photo, data-* fills the card -->
+        <button type="button" class="pin pin-1" aria-pressed="true"  data-es="Mofongo de Pernil" data-en="mashed plantain dome, roast pork on top" data-price="$15" data-tip="The house name is on the sign for a reason. Get it de chicharrón for crunch.">Mofongo</button>
+        <button type="button" class="pin pin-2" aria-pressed="false" data-es="Pollo Guisado" data-en="chicken stewed in sofrito" data-price="$14 lunch plate" data-tip="Comes as an almuerzo with rice and beans. Reviewers call it home cooking.">Pollo guisado</button>
+        <button type="button" class="pin pin-3" aria-pressed="false" data-es="Habichuelas" data-en="stewed red beans" data-price="with every almuerzo" data-tip="Spoon them over the rice. That's the move.">Habichuelas</button>
+        <button type="button" class="pin pin-4" aria-pressed="false" data-es="Tostones" data-en="green plantain, smashed and fried twice" data-price="$6" data-tip="Salty and crisp. Their sweet cousin, maduros, is $6 too. Get both.">Tostones</button>
+        <button type="button" class="pin pin-5" aria-pressed="false" data-es="Arroz Blanco" data-en="white rice" data-price="with every almuerzo" data-tip="The base of the plate. Lunch plates run $12 to $14 with rice and beans.">Arroz</button>
+        <button type="button" class="pin pin-6" aria-pressed="false" data-es="Caldo" data-en="the little cup of broth" data-price="comes with mofongo" data-tip="Pour it over the mofongo as you go so it stays moist.">Caldo</button>
+      </div>
+      <div class="mesa-card" id="mesa-card" aria-live="polite">                     <!-- the script fills this from the pressed pin -->
+        <p class="mesa-es" id="mesa-es">Mofongo de Pernil</p>
+        <p class="mesa-en" id="mesa-en">mashed plantain dome, roast pork on top</p>
+        <p class="mesa-price" id="mesa-price">$15</p>
+        <p class="mesa-tip" id="mesa-tip">The house name is on the sign for a reason. Get it de chicharrón for crunch.</p>
+      </div>
     </section>
 
-    <!-- MENU: bilingual, like the real one -->
+    <!-- MENU: the board beside the plate -->
     <section class="menu" id="menu" aria-labelledby="menu-title">
-      <div class="menu-head">
+      <figure class="menu-plate">                                                      <!-- stays put while the board scrolls -->
+        <img src="images/plate-chicharron.webp" alt="Mofongo de chicharrón in a wooden bowl with fried pork, lime and a cup of caldo" width="900" height="1125" loading="lazy">
+        <figcaption>Mofongo de chicharrón, $15.</figcaption>
+      </figure>
+      <div class="menu-board">
         <h2 id="menu-title">El menú.</h2>
-        <p>A taste of the board. Prices from Nelly's own ordering page, so ask in person in case they've changed.</p>
-      </div>
-      <div class="menu-grid">
-        <div class="menu-col">
-          <h3>Mofongos</h3>
-          <ul>
-            <li><span class="es">de Chicharrón</span><span class="en">fried pork</span><b>$15</b></li>
-            <li><span class="es">de Pernil</span><span class="en">roast pork</span><b>$15</b></li>
-            <li><span class="es">de Pollo</span><span class="en">chicken</span><b>$15</b></li>
-            <li><span class="es">de Queso</span><span class="en">fried cheese</span><b>$16</b></li>
-            <li><span class="es">de Bistec</span><span class="en">steak</span><b>$17</b></li>
-            <li><span class="es">de Camarones</span><span class="en">shrimp</span><b>$22</b></li>
-          </ul>
+        <p class="menu-note">Spanish first, like the real board. Prices from Nelly's own ordering page, so ask in person in case they've changed.</p>
+        <div class="menu-cols">
+          <div class="menu-col">
+            <h3>Mofongos</h3>
+            <ul>
+              <li><span class="es">de Chicharrón</span><span class="en">fried pork</span><b>$15</b></li>
+              <li><span class="es">de Pernil</span><span class="en">roast pork</span><b>$15</b></li>
+              <li><span class="es">de Pollo</span><span class="en">chicken</span><b>$15</b></li>
+              <li><span class="es">de Queso</span><span class="en">fried cheese</span><b>$16</b></li>
+              <li><span class="es">de Bistec</span><span class="en">steak</span><b>$17</b></li>
+              <li><span class="es">de Camarones</span><span class="en">shrimp</span><b>$22</b></li>
+            </ul>
+            <h3>Acompañantes <small>sides</small></h3>
+            <ul>
+              <li><span class="es">Tostones</span><span class="en">fried green plantains</span><b>$6</b></li>
+              <li><span class="es">Maduros</span><span class="en">fried sweet plantains</span><b>$6</b></li>
+              <li><span class="es">Sopa de Pollo</span><span class="en">chicken soup</span><b>$6</b></li>
+              <li><span class="es">Chicharrón de Cerdo</span><span class="en">half pound of fried pork</span><b>$8</b></li>
+            </ul>
+          </div>
+          <div class="menu-col">
+            <h3>Almuerzos <small>lunch</small></h3>
+            <ul>
+              <li><span class="es">Pollo al Horno</span><span class="en">roast chicken, rice and beans</span><b>$12</b></li>
+              <li><span class="es">Pernil</span><span class="en">roast pork</span><b>$13</b></li>
+              <li><span class="es">Pollo Guisado</span><span class="en">stewed chicken</span><b>$14</b></li>
+              <li><span class="es">Chicharrón de Pollo</span><span class="en">fried chicken chunks, rice and beans</span><b>$14</b></li>
+              <li><span class="es">Tres Golpes</span><span class="en">mangú with egg, cheese and salami</span><b>$12</b></li>
+            </ul>
+            <h3>Platos <small>plates</small></h3>
+            <ul>
+              <li><span class="es">Rabo Guisado</span><span class="en">stewed oxtail</span><b>$30</b></li>
+              <li><span class="es">Bistec Encebollado</span><span class="en">steak and onions</span><b>$26</b></li>
+              <li><span class="es">Chuletas a la Parrilla</span><span class="en">grilled pork chops</span><b>$24</b></li>
+              <li><span class="es">Pescado Rojo</span><span class="en">red snapper, two pieces</span><b>$28</b></li>
+              <li><span class="es">Combo #1</span><span class="en">whole roast chicken, rice, beans, salad</span><b>$35</b></li>
+            </ul>
+          </div>
         </div>
-        <div class="menu-col">
-          <h3>Almuerzos <small>lunch</small></h3>
-          <ul>
-            <li><span class="es">Pollo al Horno</span><span class="en">roast chicken, rice and beans</span><b>$12</b></li>
-            <li><span class="es">Pernil</span><span class="en">roast pork</span><b>$13</b></li>
-            <li><span class="es">Pollo Guisado</span><span class="en">stewed chicken</span><b>$14</b></li>
-            <li><span class="es">Chicharrón de Pollo</span><span class="en">fried chicken chunks, rice and beans</span><b>$14</b></li>
-            <li><span class="es">Tres Golpes</span><span class="en">mangú with egg, cheese and salami</span><b>$12</b></li>
-          </ul>
-        </div>
-        <div class="menu-col">
-          <h3>Platos <small>plates</small></h3>
-          <ul>
-            <li><span class="es">Rabo Guisado</span><span class="en">stewed oxtail</span><b>$30</b></li>
-            <li><span class="es">Bistec Encebollado</span><span class="en">steak and onions</span><b>$26</b></li>
-            <li><span class="es">Chuletas a la Parrilla</span><span class="en">grilled pork chops</span><b>$24</b></li>
-            <li><span class="es">Pescado Rojo</span><span class="en">red snapper, two pieces</span><b>$28</b></li>
-            <li><span class="es">Combo #1</span><span class="en">whole roast chicken, rice, beans, salad</span><b>$35</b></li>
-          </ul>
-        </div>
-        <div class="menu-col">
-          <h3>Acompañantes <small>sides</small></h3>
-          <ul>
-            <li><span class="es">Tostones</span><span class="en">fried green plantains</span><b>$6</b></li>
-            <li><span class="es">Maduros</span><span class="en">fried sweet plantains</span><b>$6</b></li>
-            <li><span class="es">Sopa de Pollo</span><span class="en">chicken soup</span><b>$6</b></li>
-            <li><span class="es">Chicharrón de Cerdo</span><span class="en">half pound of fried pork</span><b>$8</b></li>
-          </ul>
-        </div>
-      </div>
-      <a class="btn btn-ink" href="https://order.online/store/nelly-s-mofongo-restaurant-windsor-hwy-27584072">See the full menu and order</a>
-    </section>
-
-    <!-- FIRST TIMER -->
-    <section class="first" aria-labelledby="first-title">
-      <h2 id="first-title">First time eating Dominican?</h2>
-      <div class="first-grid">
-        <div><h3>Start with mofongo</h3><p>The house name is on the sign for a reason. Get it de chicharrón if you like crunch, or de camarones if you want to go big.</p></div>
-        <div><h3>Go for the almuerzo</h3><p>The lunch plates come with rice and beans and run $12 to $14. Reviewers call the price "awesome."</p></div>
-        <div><h3>Tostones or maduros?</h3><p>Tostones are green plantain, salty and crisp. Maduros are ripe plantain, sweet and soft. Get both.</p></div>
+        <a class="btn btn-ink" href="https://order.online/store/nelly-s-mofongo-restaurant-windsor-hwy-27584072">See the full menu and order</a>
       </div>
     </section>
 
@@ -160,22 +167,37 @@
       </blockquote>
     </section>
 
-    <!-- REVIEWS -->
-    <section class="reviews" aria-labelledby="reviews-title">
-      <h2 id="reviews-title">Sabe a casa.</h2>
-      <p class="section-lede">It tastes like home. That's the review people keep writing.</p>
-      <div class="quotes">
-        <blockquote><p>"The food tastes like home: perfectly seasoned pollo guisado, tender pernil, and rice and beans that hit every time."</p><cite>Google review</cite></blockquote>
-        <blockquote><p>"The mofongo was absolutely delicious, perfectly seasoned and cooked just right. You can tell they take pride in their food."</p><cite>Google review</cite></blockquote>
-        <blockquote><p>"It feels like I'm back home." <span lang="es">Nos representa nuestra cultura dominicana.</span></p><cite>Google review</cite></blockquote>
+    <!-- REVIEWS: order tickets on the counter -->
+    <section class="comandas" aria-labelledby="comandas-title">
+      <div class="comandas-head">
+        <h2 id="comandas-title">Sabe a casa.</h2>                                       <!-- it tastes like home -->
+        <p>It tastes like home. That's the review people keep writing.</p>
+      </div>
+      <div class="tickets">
+        <article class="ticket ticket-bill">                                           <!-- the numbers, as the bill -->
+          <h3>La cuenta</h3>
+          <dl>
+            <div><dt>Google reviews</dt><dd>401</dd></div>
+            <div><dt>Five stars</dt><dd>288</dd></div>
+            <div><dt>Average</dt><dd>4.4</dd></div>
+          </dl>
+          <p class="ticket-foot">Open 7 days, 10 to 9</p>
+        </article>
+        <blockquote class="ticket"><p>"The food tastes like home: perfectly seasoned pollo guisado, tender pernil, and rice and beans that hit every time."</p><cite>Google review</cite></blockquote>
+        <blockquote class="ticket"><p>"The mofongo was absolutely delicious, perfectly seasoned and cooked just right. You can tell they take pride in their food."</p><cite>Google review</cite></blockquote>
+        <blockquote class="ticket"><p>"It feels like I'm back home." <span lang="es">Nos representa nuestra cultura dominicana.</span></p><cite>Google review</cite></blockquote>
       </div>
     </section>
 
-    <!-- VISIT -->
+    <!-- VISIT: the room on one side, the way there on the other -->
     <section class="visit" id="visit" aria-labelledby="visit-title">
+      <figure class="visit-room">
+        <img src="images/room.webp" alt="A bright dining room with wooden tables, cane chairs, plants and a steam table at the back" width="900" height="1200" loading="lazy">
+        <figcaption>Stand-in photo. Nelly's own room goes here.</figcaption>         <!-- honest: not their real room -->
+      </figure>
       <div class="visit-info">
         <h2 id="visit-title">Ven con hambre.</h2>
-        <p class="section-lede">Come hungry.</p>
+        <p class="visit-lede">Come hungry.</p>
         <address>
           <span>287 Windsor Hwy, Suite 100</span>
           <span>New Windsor, NY 12553</span>
@@ -188,17 +210,18 @@
           <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Nelly%27s+Mofongo+287+Windsor+Hwy+New+Windsor+NY">Directions</a>
           <a class="btn btn-line" href="https://www.instagram.com/nellysmofongorestaurant/">Instagram</a>
         </div>
+        <iframe class="map" title="Map to Nelly's Mofongo, 287 Windsor Hwy" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Nelly%27s+Mofongo,+287+Windsor+Hwy,+New+Windsor,+NY+12553&amp;output=embed"></iframe> <!-- live map -->
       </div>
-      <iframe class="map" title="Map to Nelly's Mofongo, 287 Windsor Hwy" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Nelly%27s+Mofongo,+287+Windsor+Hwy,+New+Windsor,+NY+12553&amp;output=embed"></iframe> <!-- live map -->
     </section>
   </main>
 
   <footer class="foot">
-    <p>Nelly's Mofongo Restaurant &amp; Bar, New Windsor, NY. Plate photo from Nelly's own ordering page.</p>
+    <p>Nelly's Mofongo Restaurant &amp; Bar, New Windsor, NY. Pernil plate photo from Nelly's own ordering page; other photos are stand-ins.</p>
     <p>Concept by <a href="https://guerz.lol/websites.html">Guerz</a>, December 2026. Pilón drawn in code; hand tracking runs on your device.</p>
   </footer>
 
   <video id="cam" playsinline muted></video>                                          <!-- camera feed, hidden -->
   <script type="module" src="js/pilon.js?v=1"></script>                               <!-- the pilón -->
+  <script src="js/mesa.js?v=1" defer></script>                                       <!-- the tap-a-dish pins -->
 </body>
 </html>
