@@ -203,3 +203,9 @@ address a { color: var(--plantain); text-decoration: none; } /* phone link */
   .reveal { animation: none; }                             /* no entrance */
   .ticket { transform: none !important; }                  /* tickets lie straight */
 }
+
+/* ---------- accessibility ---------- */
+:focus-visible { outline: 3px solid #111 !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #fff !important; } /* a two-tone ring, visible on light and dark */
+main:focus { outline: none !important; box-shadow: none !important; } /* the skip link lands here without boxing the page */
+html { scroll-padding-top: 6.5rem; }                          /* the sticky header never covers what has focus */
+@media (max-width: 430px) { .top { flex-wrap: wrap; row-gap: 6px; } } /* narrow phones and 400% zoom: wrap instead of running off the edge */

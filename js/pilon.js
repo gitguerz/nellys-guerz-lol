@@ -118,7 +118,7 @@ poundBtn.addEventListener('click', pound);                         // the big bu
 stage.addEventListener('pointerdown', pound);                      // click or tap the pilón itself
 addEventListener('keydown', (e) => {                               // Space pounds when the stage area has focus
   if (e.code === 'Space' && document.activeElement === poundBtn) return; // the button handles its own Space
-  if (e.code === 'Space' && document.activeElement === stage) { e.preventDefault(); pound(); } // Space on the canvas
+  if ((e.code === 'Space' || e.code === 'Enter') && document.activeElement === stage) { e.preventDefault(); pound(); } // Space on the canvas
 });
 againBtn.addEventListener('click', reset);                         // start over
 stage.addEventListener('pointermove', (e) => {                     // the pestle follows the pointer
